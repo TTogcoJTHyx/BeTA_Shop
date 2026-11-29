@@ -1,0 +1,99 @@
+body {
+    background: #E6E6FF;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    width: 100vw;
+    height: 100vh;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: #6366F1;
+}
+#main {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    padding: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.product {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.product:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.product_image {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+#cart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#cart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+#cart-icon {
+    width: 40px;
+    height: 40px;
+}
+#cart-counter {
+    padding: 5px 15px;
+    min-width: 30px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1;
+}
+#clear-cart {
+    margin-top: 8px;
+    padding: 5px 10px;
+    background: #F87171;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#clear-cart:hover {
+    background: #EF4444;
+}
+.add-to-cart {
+    margin: 5px;
+    padding: 10px 20px;
+    background: #6366F1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.add-to-cart:hover {
+    background: #4F46E5;
+}
+
+/*#banana{background: #FFFFE6}*/
+/*#apple, #tomato {background: #FFE6E6}*/
+/*#grape{background: #FFE6FF}*/
+/*#orange, #carrot {background: #FFF2E6}*/
+/*#watermelon, #cucumber {background: #E6FFE6}*/

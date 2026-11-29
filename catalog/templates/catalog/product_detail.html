@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ product.name }} — BeTA</title>
+    <link rel="stylesheet" href="{% static 'catalog/Stylesheet.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'catalog:product_list' %}">
+            <img src="{% static 'catalog/Images/BeTA_Icon.png' %}" width="280" height="140" alt="BeTA — Каталог">
+        </a>
+        <a class="catalog-button" href="{% url 'catalog:cart' %}">Кошик ({{ cart_count }})</a>
+    </header>
+    <main class="product-detail">
+        <article class="product product-detail-card">
+            <img src="{% static 'catalog/Images/'|add:product.image_filename %}" class="product_image" alt="{{ product.name }}">
+            <div class="product-detail-info">
+                <h1>{{ product.name }}</h1>
+                <p>{{ product.mini_description }}</p>
+                <h2>Опис</h2>
+                <div class="product-description">
+                    {% if product.description %}
+                    {{ product.description|linebreaks }}
+                    {% else %}
+                    <p>Опис незабаром з’явиться.</p>
+                    {% endif %}
+                </div>
+                <a class="catalog-button" href="{% url 'catalog:product_list' %}">До каталогу</a>
+                <form class="cart-form" method="post" action="{% url 'catalog:cart_change' product.slug %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="catalog-button" type="submit" name="action" value="add">У кошик</button>
+                </form>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

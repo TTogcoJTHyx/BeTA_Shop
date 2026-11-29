@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BeTA — Каталог</title>
+    <link rel="stylesheet" href="{% static 'catalog/Stylesheet.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'catalog:product_list' %}">
+            <img src="{% static 'catalog/Images/BeTA_Icon.png' %}" width="280" height="140" alt="BeTA — Каталог">
+        </a>
+        <a class="catalog-button" href="{% url 'catalog:cart' %}">Кошик ({{ cart_count }})</a>
+    </header>
+    <nav class="category-filter" aria-label="Категорії товарів">
+        <a class="catalog-button" href="{% url 'catalog:product_list' %}"{% if not selected_category %} aria-current="page"{% endif %}>Усі</a>
+        <a class="catalog-button" href="{% url 'catalog:product_list' %}?category=fruits"{% if selected_category == 'fruits' %} aria-current="page"{% endif %}>Фрукти</a>
+        <a class="catalog-button" href="{% url 'catalog:product_list' %}?category=vegetables"{% if selected_category == 'vegetables' %} aria-current="page"{% endif %}>Овочі</a>
+    </nav>
+    <main id="main">
+        {% for product in products %}
+        <section class="product" id="{{ product.slug }}">
+            <img src="{% static 'catalog/Images/'|add:product.image_filename %}" class="product_image" alt="{{ product.name }}">
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.mini_description }}</p>
+            <a class="catalog-button" href="{% url 'catalog:product_detail' product.slug %}">Детальніше</a>
+                <form class="cart-form" method="post" action="{% url 'catalog:cart_change' product.slug %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="catalog-button" type="submit" name="action" value="add">У кошик</button>
+                </form>
+        </section>
+        {% empty %}
+        <p>Товарів не знайдено.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>

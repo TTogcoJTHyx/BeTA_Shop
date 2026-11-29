@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кошик — BeTA</title>
+    <link rel="stylesheet" href="{% static 'catalog/Stylesheet.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'catalog:product_list' %}">
+            <img src="{% static 'catalog/Images/BeTA_Icon.png' %}" width="280" height="140" alt="BeTA — Каталог">
+        </a>
+        <a class="catalog-button" href="{% url 'catalog:cart' %}">Кошик ({{ cart_count }})</a>
+    </header>
+    <main class="cart-page">
+        <h1>Кошик</h1>
+        <ul class="cart-list">
+            {% for item in items %}
+            <li class="cart-item">
+                <form class="cart-row" method="post" action="{% url 'catalog:cart_change' item.product.slug %}">
+                    {% csrf_token %}
+                    <a class="cart-product" href="{% url 'catalog:product_detail' item.product.slug %}">
+                        <img class="cart-image" src="{% static 'catalog/Images/'|add:item.product.image_filename %}" alt="{{ item.product.name }}">
+                        <span>{{ item.product.name }}</span>
+                    </a>
+                    <div class="cart-quantity">
+                        <label for="quantity-{{ item.product.slug }}">Кількість</label>
+                        <input id="quantity-{{ item.product.slug }}" type="number" name="quantity" min="1" step="1" value="{{ item.quantity }}" required>
+                        <button class="catalog-button" type="submit" name="action" value="update">Змінити</button>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="catalog-button" type="submit" name="action" value="remove" formnovalidate>Видалити</button>
+                    </div>
+                </form>
+            </li>
+            {% empty %}
+            <li>Кошик порожній.</li>
+            {% endfor %}
+        </ul>
+        <a class="catalog-button" href="{% url 'catalog:product_list' %}">До каталогу</a>
+    </main>
+</body>
+</html>

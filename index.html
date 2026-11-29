@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BeTA</title>
+    <link rel="stylesheet" href="Stylesheet.css">
+</head>
+<body>
+    <header>
+        <img src="Images/BeTA_Icon.png" width=280px height=140px>
+        <div id="cart-container">
+            <div id="cart">
+                <img src="Images/cart.png" id = "cart-icon">
+                <div id="cart-counter">0</div>
+            </div>
+            <button id="clear-cart">Очистити кошик</button>
+        </div>
+    </header>
+    <div id = "main">
+        <section class="product" id = "banana">
+            <img src="Images/banana.png" class="product_image">
+            <h2>Банан</h2>
+            <p>Жовтий</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "apple">
+            <img src="Images/apple.png" class = "product_image">
+            <h2>Яблуко</h2>
+            <p>З кісточками</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "grape">
+            <img src="Images/grape.png" class = "product_image">
+            <h2>Виноград</h2>
+            <p>Солодкий</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "orange">
+            <img src="Images/orange.png" class = "product_image">
+            <h2>Апельсин</h2>
+            <p>Кислий</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "watermelon">
+            <img src="Images/watermelon.png" class = "product_image">
+            <h2>Кавун</h2>
+            <p>Спілий</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "carrot">
+            <img src="Images/carrot.png" class = "product_image">
+            <h2>Морква</h2>
+            <p>Корисна</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "cucumber">
+            <img src="Images/cucumber.png" class = "product_image">
+            <h2>Огірок</h2>
+            <p>Свіжий</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+        <section class="product" id = "tomato">
+            <img src="Images/tomato.png" class = "product_image">
+            <h2>Помідор</h2>
+            <p>Великий</p>
+            <button class="add-to-cart">Додати в кошик</button>
+        </section>
+    </div>
+    <script>
+        const buttons = document.querySelectorAll('.add-to-cart');
+        const counter = document.getElementById('cart-counter');
+        const clearButton = document.getElementById('clear-cart');
+        let count = 0;
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                count++;
+                counter.textContent = count;
+            });
+        });
+
+
+        clearButton.addEventListener('click', () => {
+            count = 0;
+            counter.textContent = count;
+        });
+    </script>
+</body>
+</html>
